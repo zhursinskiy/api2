@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="container">
+        <button id="btn">View Cats</button>
+    </div>
+</body>
+<script>
+    const url = 'https://api.thecatapi.com/v1/images/search?limit=10';
+    const container = document.getElementById("container");
+    async function addNewCats() {
+        const response = await fetch(url);
+        const data = await response.json();
+        console.log(data)
+        container.innerHTML += `
+        <img src="${data[0].url}" width="300">`
+    }
+    const btn = document.getElementById("btn").addEventListener("click", addNewCats)
+</script>
+
+</html>
